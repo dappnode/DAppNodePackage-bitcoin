@@ -20,5 +20,11 @@ services:
       - BTC_RPCALLOWIP=172.33.0.0/16
       - P2P_PORT=8340
     restart: always
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/node-status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 volumes:
   bitcoin_data: {}

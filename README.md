@@ -58,6 +58,10 @@ by default BTC_TXINDEX is 0, but the installation of the DAppNodePackage will se
 value larger than 550 (550Mb) , for example BTC_PRUNE=30000 to maintain only 30Gb of full blockchain data.
 ```
 
+## Node status report
+
+The package reports Bitcoin Core's sync status (start-up, header and block download, catching up, index building and assumeutxo background validation) through its Docker healthcheck, which the dappmanager reads to show the node's status. The healthcheck script is [`src/node-status.sh`](src/node-status.sh), installed in the image as `/usr/local/bin/node-status`; it calls the RPC on `127.0.0.1` with the `BTC_RPCUSER` / `BTC_RPCPASSWORD` credentials and uses the shared helpers from `dappnode/staker-package-scripts`. Its test is [`test/node_status_test.sh`](test/node_status_test.sh): run `sh test/node_status_test.sh` with a clone of `staker-package-scripts` next to this repository, or point `NODE_STATUS_TOOLS` at its `scripts/node_status_tools.sh`.
+
 ## License
 
 This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details

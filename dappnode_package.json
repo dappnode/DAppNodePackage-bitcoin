@@ -27,6 +27,17 @@
     "homepage": "https://github.com/dappnode/DAppNodePackage-bitcoin#readme"
   },
   "name": "bitcoin.dnp.dappnode.eth",
+  "nodes": {
+    "bitcoin.dnp.dappnode.eth": {
+      "role": "node",
+      "network": "bitcoin",
+      "probe": {
+        "kind": "status-report",
+        "maxHeadAgeSeconds": 7200
+      },
+      "report": "healthcheck"
+    }
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/dappnode/DAppNodePackage-bitcoin.git"
