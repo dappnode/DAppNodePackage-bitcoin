@@ -35,6 +35,15 @@ EXPOSE 8332 8333 18332 18333 28332 28333
 
 COPY --from=binary /bitcoin/bin/bitcoind /usr/local/bin/
 
+# Node status report printed by the healthcheck, with the shared helpers of dappnode/staker-package-scripts
+ARG STAKER_SCRIPTS_VERSION=v0.1.3
+ADD https://github.com/dappnode/staker-package-scripts/releases/download/${STAKER_SCRIPTS_VERSION}/node_status_tools.sh /etc/profile.d/node_status_tools.sh
+COPY node-status.sh /usr/local/bin/node-status
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl jq && \
+  rm -rf /var/lib/apt/lists/* && \
+  chmod 0755 /usr/local/bin/node-status /etc/profile.d/node_status_tools.sh
+
 ADD ./docker_entrypoint.sh /usr/local/bin/docker_entrypoint.sh
 RUN chmod a+x /usr/local/bin/docker_entrypoint.sh
 
