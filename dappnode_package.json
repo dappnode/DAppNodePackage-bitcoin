@@ -36,7 +36,7 @@
   "upstream": [
     {
       "repo": "bitcoin/bitcoin",
-      "version": "v32.1",
+      "version": "v32.2",
       "arg": "UPSTREAM_VERSION"
     }
   ],
